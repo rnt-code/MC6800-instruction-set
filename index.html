@@ -78,15 +78,15 @@
 			<dl class="addressing-modes">
 				<dt><a name="ACC-desc"><b>ACC</b> - Accumulator</a></dt>
 				<dd>
-					<p class="mode-description">In accumulator addressing, either accumulator A or accumulator B is specified. These are 1-byte instructions.</p>
+					<p class="mode-description">In accumulator only addressing, either accumulator A or accumulator B is specified. These are 1-byte instructions.</p>
 					<div class="mode-example">
-						<p><b>Example: </b> <code>ABA</code> adds the contents of accumulators and stores the result in accumulator A.</p>
+						<p><b>Example: </b> <code>ABA</code> adds the contents of both accumulators and stores the result in accumulator A.</p>
 					</div>
 				</dd>
 
 				<dt><a name="IMM-desc"><b>IMM</b> - Immediate</a></dt>
 				<dd>
-					<p class="mode-description">In immediate addressing, operand is located immediately after the opcode in the second byte of the instruction in program memory (except CPX, LDS and LDX where the operand is in the second and third bytes of the instruction). These are 2-byte or 3-byte instructions.</p>
+					<p class="mode-description">In immediate addressing, the operand is located immediately after the opcode in the second byte of the instruction in program memory (except CPX, LDS and LDX where the operand is in the second and third bytes of the instruction). These are 2-byte or 3-byte instructions.</p>
 					<div class="mode-example">
 						<p><b>Example:</b> <code>LDAA #$25</code> loads the number 25<sub>16</sub> into accumulator A.</p>
 					</div>
@@ -160,7 +160,7 @@
 				<li><b>N</b><span>Negative (Sign) flag</span></li>
 				<li><b>V</b><span>Overflow flag</span></li>
 				<li><b>I</b><span>Interrupt Mask flag</span></li>
-				<li><b>H</b><span>Half-Carry (Auxiliary Carry) flag</span></li>
+				<li><b>H</b><span>Half-Carry flag</span></li>
 			</ul>
 
 			<h4>Flag Symbols in the Instruction Table:</h4>

@@ -171,7 +171,14 @@ h2 {
 :target { 
     animation: hl 2s; 
 }
-@keyframes hl { 0% { background-color: #f00; } 100% { background-color: #fff; } }
+@keyframes hl { 
+	0% { 
+		background-color: rgba(255, 138, 29, 0.45); 
+	} 
+	100% { 
+		background-color: transparent; 
+	} 
+}
 
 /* Estilos de la barra de búsqueda y el resaltado */
 #barra-busqueda {
@@ -215,9 +222,13 @@ h2 {
 				flex: 1; padding: 10px; font-size: 16px;
 				border: none; border-radius: 4px; outline: none;
 }
+
 #btn-ir {
 	padding: 10px 16px; font-size: 16px; font-weight: bold;
-	background: #d9534f; color: white; border: none; border-radius: 4px; cursor: pointer;
+	background: #d97706; color: white; border: none; border-radius: 4px; cursor: pointer;
+}
+#btn-ir:hover {
+	background: #b45309;
 }
 
 tr.resaltado-busqueda td {
