@@ -99,4 +99,18 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+    // Modo oscuro / claro con memoria local
+  const btnTema = document.getElementById('btn-tema');
+  if (localStorage.getItem('tema-6800') === 'dark') {
+    document.body.classList.add('dark-mode');
+    btnTema.textContent = '☀️';
+  }
+
+  btnTema.addEventListener('click', () => {
+    const esOscuro = document.body.classList.toggle('dark-mode');
+    btnTema.textContent = esOscuro ? '☀️' : '🌙';
+    localStorage.setItem('tema-6800', esOscuro ? 'dark' : 'light');
+  });
+
+
 })();

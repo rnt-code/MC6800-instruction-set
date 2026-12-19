@@ -1,9 +1,38 @@
+:root {
+	--bg-page: #ffffff;
+	--text-main: #111111;
+	--text-muted: #555555;
+	--border-color: #cccccc;
+	--table-border: silver;
+	--surface-subtle: #eee;
+	--surface-box: #f4f4f4;
+	--link-underline: silver;
+	--highlight-row: #90befa;
+	--highlight-text: #111111;
+}
+
+body.dark-mode {
+	--bg-page: #121417;
+	--text-main: #e4e6eb;
+	--text-muted: #9aa0a6;
+	--border-color: #333842;
+	--table-border: #3a3f4b;
+	--surface-subtle: #1e2229;
+	--surface-box: #1b1f26;
+	--link-underline: #555e6e;
+	--highlight-row: #1d4ed8;
+	--highlight-text: #ffffff;
+}
+
 html, body {
 	margin: 0;
 	padding: 0;
 	max-width: 100vw;
 	overflow-x: hidden;
 	scroll-padding-top: 75px;
+	background-color: var(--bg-page); 
+	color: var(--text-main); 
+	transition: background-color 0.2s, color 0.2s;
 }
 #page { 
 	font-family: sans-serif; font-size: 12pt; 
@@ -21,13 +50,13 @@ html, body {
     width: 100%;
 }
 a { 
-    color: black; text-decoration: none; 
+    color: var(--text-main); text-decoration: none; 
 }
 a[href] { 
-    text-decoration: underline; text-decoration-color: silver; 
+    text-decoration: underline; text-decoration-color: var(--link-underline); 
 }
 a[href]:hover {  
-    text-decoration-color: black; 
+    text-decoration-color: var(--text-main); 
 }
 
 h4 { 
@@ -41,7 +70,7 @@ h1 {
 	text-align: center;
 	margin: 10px 0 22px 0;
 	padding-bottom: 10px;
-	border-bottom: 1px solid #ccc;
+	border-bottom: 1px solid var(--border-color);
 }
 h2 {
 	font-size: 155%;
@@ -58,7 +87,7 @@ h2 {
 	border-radius: 3px;
 }
 .alpha-grid a:hover {
-	background-color: #eee;
+	background-color: var(--surface-subtle);
 }
 /* Fin bloqque Alphabet listing of instructions */
 
@@ -70,7 +99,7 @@ h2 {
 }
 #decoding-table th,
 #decoding-table td {
-	border: 1pt solid silver;
+	border: 1pt solid var(--table-border);
 	text-align: center;
 	padding: 4pt 3pt;
 	font-size: 80%;
@@ -80,7 +109,7 @@ h2 {
 	font-size: 130%;
 }
 #decoding-table td:empty {
-	background: #eee;
+	background:var(--surface-subtle);
 }
 #decoding-table thead th,
 #decoding-table tbody td:first-child {
@@ -98,7 +127,7 @@ h2 {
 	page-break-before: always;
 }
 #maxitable th, #maxitable td {
-	border: 1pt solid silver;
+	border: 1pt solid var(--table-border);
 	vertical-align: middle;
 	padding: 3pt 4pt;
 	page-break-inside: avoid;
@@ -111,7 +140,7 @@ h2 {
 	text-align: left;
 }
 #maxitable col:first-child { 
-    background: #eee; 
+    background: var(--surface-subtle); 
 }
 #maxitable col:nth-child(2) { 
     width: 9em; 
@@ -133,8 +162,8 @@ h2 {
 	width: 1.1em;
 	text-align: center;
 	font-style: normal;
-	border: 1px solid #999;
-	color: #333;
+	border: 1px solid var(--text-muted); 
+	color: var(--text-main);
 }
 /* Fin para el bloque Instruction Table */
 
@@ -165,9 +194,15 @@ h2 {
 	background: #d9534f; color: white; border: none; border-radius: 4px; cursor: pointer;
 }
 
-tr.resaltado-busqueda td { 
-    background-color: #90befa !important; transition: background-color 0.3s; 
+tr.resaltado-busqueda td {
+	background-color: var(--highlight-row) !important;
+	color: var(--highlight-text) !important;
+	transition: background-color 0.3s;
 }
+tr.resaltado-busqueda td a {
+	color: var(--highlight-text) !important;
+}
+
 #btn-arriba {
 	padding: 10px 12px;
 	font-size: 16px;
@@ -179,6 +214,19 @@ tr.resaltado-busqueda td {
 	cursor: pointer;
 }
 #btn-arriba:hover {
+	background: #555;
+}
+
+#btn-tema {
+	padding: 10px 11px;
+	font-size: 15px;
+	background: #444;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+#btn-tema:hover {
 	background: #555;
 }
 
@@ -202,8 +250,8 @@ tr.resaltado-busqueda td {
 .mode-example {
 	margin-top: 8px;
 	padding: 8px 12px;
-	background-color: #f4f4f4;
-	border: 1px solid #dcdcdc;
+	background-color: var(--surface-box);
+	border: 1px solid var(--table-border);
 	border-left: 3px solid #666;
 	border-radius: 3px;
 	font-size: 94%;
@@ -233,7 +281,7 @@ tr.resaltado-busqueda td {
 	font-weight: normal;
 }
 .asm-example th {
-	color: #555;
+	color: var(--text-muted);
 }
 
 /* Listas de registros, flags y símbolos (alineadas por CSS Grid, sin tabulaciones) */
@@ -256,10 +304,10 @@ tr.resaltado-busqueda td {
 	width: 100%;
 	margin-top: 28px;
 	padding-top: 12px;
-	border-top: 1px solid #ccc;
+	border-top: 1px solid var(--border-color);
 	font-family: monospace;
 	font-size: 92%;
-	color: #555;
+	color: var(--text-muted);
 	text-align: center;
 }
 
@@ -270,5 +318,13 @@ tr.resaltado-busqueda td {
 	color: #197dff;
 }
 @media print {
-	#page { font-size: 7pt; }
+	#page { 
+		font-size: 7pt; 
+	}
+	body.dark-mode { 
+		--bg-page: #fff;
+		--text-main: #000;
+		--surface-subtle: #eee;
+		--table-border: silver; 
+	}
 }
