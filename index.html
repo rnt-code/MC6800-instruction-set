@@ -11,16 +11,25 @@
 		<div id="page">
 
 			<div id="barra-busqueda">
-				<input type="search" id="buscador-6800" list="lista-6800" placeholder="Search instr. or hex (ex: LDAA, BNE, $86)..." autocomplete="off">
-				<datalist id="lista-6800"></datalist>
-				<button id="btn-ir" type="button">Ir</button>
-				<button id="btn-arriba" type="button" title="Volver arriba" aria-label="Volver arriba">↑</button>
-				<button id="btn-tema" type="button" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">🌙</button>
-			</div>
+				<div class="busqueda-fila">
+					<input type="search" id="buscador-6800" list="lista-6800" placeholder="Search mnemonic or hex (e.g. LDAA, BNE, $86)..." autocomplete="off">
+					<datalist id="lista-6800"></datalist>
+					<button id="btn-ir" type="button">Go</button>
+					<button id="btn-arriba" type="button" title="Back to top" aria-label="Back to top">↑</button>
+					<button id="btn-tema" type="button" title="Toggle dark/light theme" aria-label="Toggle theme">🌙</button>
+				</div>
+				<nav class="nav-secciones" aria-label="Quick section navigation">
+					<a href="#sec-alpha">A–Z</a>
+					<a href="#sec-decoding">Matrix</a>
+					<a href="#sec-modes">Modes</a>
+					<a href="#sec-table">Table</a>
+				</nav>
+		    </div>
+
 
 			<h1>Motorola MC6800 Instruction Set</h1>
 	<!-- ==================================== -->
-			<h2>Alphabet listing of instructions</h2>
+			<h2 id="sec-alpha">Alphabet listing of instructions</h2>
 			<nav class="alpha-grid" aria-label="Alphabet listing of instructions">
 				<a href="#ABA">ABA</a> <a href="#ADC">ADC</a> <a href="#ADD">ADD</a> <a href="#AND">AND</a> <a href="#ASL">ASL</a> <a href="#ASR">ASR</a>
 				<a href="#BCC">BCC</a> <a href="#BCS">BCS</a> <a href="#BEQ">BEQ</a> <a href="#BGE">BGE</a> <a href="#BGT">BGT</a> <a href="#BHI">BHI</a>
@@ -36,7 +45,7 @@
 				<a href="#TBA">TBA</a> <a href="#TPA">TPA</a> <a href="#TST">TST</a> <a href="#TSX">TSX</a> <a href="#TXS">TXS</a> <a href="#WAI">WAI</a>
 			</nav>
 	<!-- ==================================== -->
-			<h2>Decoding table</h2>
+			<h2 id="sec-decoding">Decoding table</h2>
 			<div class="tabla-scroll">
 				<table id="decoding-table">
 					<thead>
@@ -63,7 +72,7 @@
 				</table>
 			</div>
 	<!-- ==================================== -->
-			<h2>Abbreviations &amp; Conventions:</h2>
+			<h2 id="sec-modes">Abbreviations &amp; Conventions:</h2>
 
 			<h4>6800 Addressing Modes:</h4>
 			<dl class="addressing-modes">
@@ -178,7 +187,7 @@
 				<li><b><a name="transfer-desc">←</a></b><span>Data is transferred in the direction of the arrow</span></li>
 			</ul>
 	<!-- ==================================== -->
-			<h2>Instructions table</h2>
+			<h2 id="sec-table">Instructions table</h2>
 			<div class="tabla-scroll">
 				<table id="maxitable">
 					<colgroup><col><col><col><col><col><col><col><col><col><col><col><col><col><col></colgroup>
