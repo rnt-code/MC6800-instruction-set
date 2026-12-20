@@ -105,7 +105,7 @@ h2 {
 	font-size: 80%;
 	min-width: 3.6em;
 }
-#decoding-table td:first-line {
+#decoding-table td:not(:first-child)::first-line {
 	font-size: 130%;
 }
 #decoding-table td:empty {
