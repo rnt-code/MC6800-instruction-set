@@ -9,6 +9,7 @@
 	--link-underline: silver;
 	--highlight-row: #90befa;
 	--highlight-text: #111111;
+	--table-header-bg: #2b4c7e;
 }
 
 body.dark-mode {
@@ -22,6 +23,7 @@ body.dark-mode {
 	--link-underline: #555e6e;
 	--highlight-row: #1d4ed8;
 	--highlight-text: #ffffff;
+	--table-header-bg: #1e3a5f;
 }
 
 html, body {
@@ -113,14 +115,26 @@ h2 {
 }
 #decoding-table thead th,
 #decoding-table tbody td:first-child {
-	background: #666;
+	background: var(--table-header-bg);
 	color: white;
-	font-weight: normal;
+	font-weight: bold;
 }
+
+/* Fijar la columna MSB al deslizar la matriz horizontalmente */
+#decoding-table thead th:first-child {
+	position: sticky;
+	left: 0;
+	z-index: 3;
+}
+#decoding-table tbody td:first-child {
+	position: sticky;
+	left: 0;
+	z-index: 2;
+}
+
 /* Fin para el bloque Decodig Table */
 
 /* Para el bloque Instruction Table */
-
 #maxitable {
 	border-collapse: collapse;
 	border-spacing: 0;
@@ -133,7 +147,7 @@ h2 {
 	page-break-inside: avoid;
 }
 #maxitable thead th {
-	background: #666;
+	background: var(--table-header-bg);
 	color: white;
 	font-size: 90%;
 	font-weight: normal;
@@ -142,9 +156,7 @@ h2 {
 #maxitable thead th a {
 	color: white;
 }
-#maxitable col:first-child { 
-    background: var(--surface-subtle); 
-}
+
 #maxitable col:nth-child(2) { 
     width: 9em; 
 }
@@ -168,6 +180,33 @@ h2 {
 	border: 1px solid var(--text-muted); 
 	color: var(--text-main);
 }
+
+/* Columna MNEMO: color azul pizarra, texto blanco y fija al deslizar horizontalmente */
+#maxitable thead th:first-child {
+	position: sticky;
+	left: 0;
+	z-index: 3;
+}
+#maxitable tbody td:first-child:has(a[name]:not([name*="-"])) {
+	position: sticky;
+	left: 0;
+	z-index: 2;
+	background-color: var(--table-header-bg);
+	color: white;
+}
+#maxitable tbody td:first-child:has(a[name]:not([name*="-"])) a {
+	color: white;
+	font-weight: bold;
+	text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+#maxitable tbody td:first-child:has(a[name]:not([name*="-"])) a:hover {
+	text-decoration-color: white;
+}
+#maxitable tbody tr.resaltado-busqueda td:first-child:has(a[name]:not([name*="-"])) {
+	background-color: var(--highlight-row) !important;
+}
+
+
 /* Fin para el bloque Instruction Table */
 
 /* highlighting anchors - pure CSS solution */
@@ -243,7 +282,8 @@ tr.resaltado-busqueda td a {
 	color: var(--highlight-text) !important;
 }
 
-#btn-arriba {
+#btn-arriba,
+#btn-tema {
 	padding: 10px 12px;
 	font-size: 16px;
 	font-weight: bold;
@@ -253,22 +293,11 @@ tr.resaltado-busqueda td a {
 	border-radius: 4px;
 	cursor: pointer;
 }
-#btn-arriba:hover {
-	background: #555;
-}
-
-#btn-tema {
-	padding: 10px 11px;
-	font-size: 15px;
-	background: #444;
-	color: #fff;
-	border: none;
-	border-radius: 4px;
-	cursor: pointer;
-}
+#btn-arriba:hover,
 #btn-tema:hover {
 	background: #555;
 }
+
 
 /* --- Sección Abbreviations & Conventions (100% independiente del identado HTML) --- */
 .addressing-modes {
@@ -357,14 +386,21 @@ tr.resaltado-busqueda td a {
 .footer-version {
 	color: #197dff;
 }
+
 @media print {
+	#barra-busqueda {
+		display: none;
+	}
 	#page { 
+		padding-top: 10px;
 		font-size: 7pt; 
 	}
+	:root,
 	body.dark-mode { 
 		--bg-page: #fff;
 		--text-main: #000;
 		--surface-subtle: #eee;
-		--table-border: silver; 
+		--table-border: silver;
+		--table-header-bg: #666;
 	}
 }
