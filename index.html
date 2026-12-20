@@ -145,21 +145,24 @@
 
 			<h4>The Registers:</h4>
 			<ul class="glossary-list">
-				<li><b><a name="A-reg">A</a>, <a name="B-reg">B</a></b><span>Accumulator</span></li>
-				<li><b><a name="X-reg">X</a></b><span>Index Register</span></li>
-				<li><b><a name="PC-reg">PC</a></b><span>Program Counter</span></li>
-				<li><b><a name="SP-reg">SP</a></b><span>Stack Pointer</span></li>
-				<li><b><a name="CCR-reg">CCR</a></b><span>Condition Code Register</span></li>
+				<li><b><a name="A-reg">A</a></b><span>Accumulator A (8-bit)</span></li>
+				<li><b><a name="B-reg">B</a></b><span>Accumulator B (8-bit)</span></li>
+				<li><b><a name="X-reg">X</a></b><span>Index Register (16-bit)</span></li>
+				<li><b><a name="PC-reg">PC</a></b><span>Program Counter (16-bit)</span></li>
+				<li><b><a name="SP-reg">SP</a></b><span>Stack Pointer (16-bit)</span></li>
+				<li><b><a name="CCR-reg">CCR</a></b><span>Condition Code Register (8-bit)</span></li>
 			</ul>
 
 			<h4>Condition Code Register (CCR) Flags:</h4>
 			<ul class="glossary-list">
-				<li><b><a name="C-flag">C</a></b><span>Carry flag</span></li>
-				<li><b><a name="Z-flag">Z</a></b><span>Zero flag</span></li>
-				<li><b><a name="N-flag">N</a></b><span>Negative (Sign) flag</span></li>
-				<li><b><a name="V-flag">V</a></b><span>Overflow flag</span></li>
-				<li><b><a name="I-flag">I</a></b><span>Interrupt Mask flag</span></li>
-				<li><b><a name="H-flag">H</a></b><span>Half-Carry flag</span></li>
+				<li><b><a name="C-flag">C</a></b><span>bit 0 - Carry flag</span></li>
+				<li><b><a name="V-flag">V</a></b><span>bit 1 - Overflow flag</span></li>
+				<li><b><a name="Z-flag">Z</a></b><span>bit 2 - Zero flag</span></li>
+				<li><b><a name="N-flag">N</a></b><span>bit 3 - Negative (Sign) flag</span></li>
+				<li><b><a name="I-flag">I</a></b><span>bit 4 - Interrupt Mask flag</span></li>
+				<li><b><a name="H-flag">H</a></b><span>bit 5 - Half-Carry flag</span></li>
+				<li>1<span>bit 6 - always set</span></li>
+				<li>1<span>bit 7 - always set</span></li>
 			</ul>
 
 			<h4>Flag Symbols in the Instruction Table:</h4>
@@ -333,10 +336,12 @@
 					<tr><td><a name="ORA-B-DIR">ORA </a><a href="#B-reg">B</a> <a href="#addr8-desc">addr8</a></td><td><a href="#DIR-desc">DIR</a></td><td>2</td><td>$DA</td><td>3</td><td><a href="#B-reg">B</a> <a href="#transfer-desc">←</a> <a href="#B-reg">B</a> <a href="#OR-desc">∨</a> M[$<a href="#addr8-desc">addr8</a>]</td></tr>
 					<tr><td><a name="ORA-B-IDX">ORA </a><a href="#B-reg">B</a> <a href="#data8-desc">data8</a>,<a href="#X-reg">X</a></td><td><a href="#IDX-desc">IDX</a></td><td>2</td><td>$EA</td><td>5</td><td><a href="#B-reg">B</a> <a href="#transfer-desc">←</a> <a href="#B-reg">B</a> <a href="#OR-desc">∨</a> M[<a href="#X-reg">X</a> + $<a href="#data8-desc">data8</a>]</td></tr>
 					<tr><td><a name="ORA-B-EXT">ORA </a><a href="#B-reg">B</a> <a href="#addr16-desc">addr16</a></td><td><a href="#EXT-desc">EXT</a></td><td>3</td><td>$FA</td><td>4</td><td><a href="#B-reg">B</a> <a href="#transfer-desc">←</a> <a href="#B-reg">B</a> <a href="#OR-desc">∨</a> M[$<a href="#addr16-desc">addr16</a>]</td></tr>
-					<tr><td rowspan="2"><a name="PSH">PSH</a></td><td><a name="PSH-A-ACC">PSH </a><a href="#A-reg">A</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$36</td><td>4</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td>M[<a href="#SP-reg">SP</a>]<a href="#transfer-desc">←</a> <a href="#A-reg">A</a>, <a href="#SP-reg">SP</a> <a href="#transfer-desc">←</a> <a href="#SP-reg">SP</a> - 1</td><td rowspan="2">Push Accumulator onto the Stack</td></tr>
-					<tr><td><a name="PSH-B-ACC">PSH </a><a href="#B-reg">B</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$37</td><td>4</td><td>M[<a href="#SP-reg">SP</a>]<a href="#transfer-desc">←</a> <a href="#B-reg">B</a>,<a href="#SP-reg">SP</a> <a href="#transfer-desc">←</a> <a href="#SP-reg">SP</a> - 1</td></tr>
-					<tr><td rowspan="2"><a name="PUL">PUL</a></td><td><a name="PUL-A-ACC">PUL </a><a href="#A-reg">A</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$32</td><td>4</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td><a href="#SP-reg">SP</a> <a href="#transfer-desc">←</a> <a href="#SP-reg">SP</a> + 1, <a href="#A-reg">A</a> <a href="#transfer-desc">←</a> M[<a href="#SP-reg">SP]</a></td><td rowspan="2">Pull data from Stack to Accumulator</td></tr>
-					<tr><td><a name="PUL-B-ACC">PUL </a><a href="#B-reg">B</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$33</td><td>4</td><td><a href="#SP-reg">SP</a> <a href="#transfer-desc">←</a> <a href="#SP-reg">SP</a> + 1,<a href="#B-reg">B</a> <a href="#transfer-desc">←</a> M[<a href="#SP-reg">SP]</a></td></tr>
+					
+					<tr><td rowspan="2"><a name="PSH">PSH</a></td><td><a name="PSH-A-ACC">PSH </a><a href="#A-reg">A</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$36</td><td>4</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td>M[<a href="#SP-reg">SP</a>]<a href="#transfer-desc">←</a> <a href="#A-reg">A</a>,<br><a href="#SP-reg">SP</a> <a href="#transfer-desc">←</a> <a href="#SP-reg">SP</a> - 1</td><td rowspan="2">Push Accumulator onto the Stack</td></tr>					
+					<tr><td><a name="PSH-B-ACC">PSH </a><a href="#B-reg">B</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$37</td><td>4</td><td>M[<a href="#SP-reg">SP</a>]<a href="#transfer-desc">←</a> <a href="#B-reg">B</a>,<br><a href="#SP-reg">SP</a> <a href="#transfer-desc">←</a> <a href="#SP-reg">SP</a> - 1</td></tr>
+					<tr><td rowspan="2"><a name="PUL">PUL</a></td><td><a name="PUL-A-ACC">PUL </a><a href="#A-reg">A</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$32</td><td>4</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td rowspan="2">-</td><td><a href="#SP-reg">SP</a> <a href="#transfer-desc">←</a> <a href="#SP-reg">SP</a> + 1,<br><a href="#A-reg">A</a> <a href="#transfer-desc">←</a> M[<a href="#SP-reg">SP]</a></td><td rowspan="2">Pull data from Stack to Accumulator</td></tr>
+					<tr><td><a name="PUL-B-ACC">PUL </a><a href="#B-reg">B</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$33</td><td>4</td><td><a href="#SP-reg">SP</a> <a href="#transfer-desc">←</a> <a href="#SP-reg">SP</a> + 1,<br><a href="#B-reg">B</a> <a href="#transfer-desc">←</a> M[<a href="#SP-reg">SP]</a></td></tr>
+					
 					<tr><td rowspan="4"><a name="ROL">ROL</a></td><td><a name="ROL-A-ACC">ROL </a><a href="#A-reg">A</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$49</td><td>2</td><td rowspan="4">x</td><td rowspan="4">x</td><td rowspan="4">x</td><td rowspan="4">x</td><td rowspan="4">-</td><td rowspan="4">-</td><td rowspan="4"><a href="#C-flag">C</a> ← <i>7</i><i>6</i><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i><i>0</i> ← <a href="#C-flag">C</a></td><td rowspan="4">Rotate Left Accumulator or memory location through Carry flag</td></tr>
 					<tr><td><a name="ROL-B-ACC">ROL </a><a href="#B-reg">B</a></td><td><a href="#ACC-desc">ACC</a></td><td>1</td><td>$59</td><td>2</td>		</tr>
 					<tr><td><a name="ROL-IDX">ROL </a><a href="#data8-desc">data8</a>,<a href="#X-reg">X</a></td><td><a href="#IDX-desc">IDX</a></td><td>2</td><td>$69</td><td>7</td>		</tr>
