@@ -139,6 +139,9 @@ h2 {
 	font-weight: normal;
 	text-align: left;
 }
+#maxitable thead th a {
+	color: white;
+}
 #maxitable col:first-child { 
     background: var(--surface-subtle); 
 }
