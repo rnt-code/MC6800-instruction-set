@@ -15,6 +15,8 @@ Its programming model consists of six registers:
 - **Program Counter (PC):** 16-bit register containing the address of the next instruction to be executed.
 - **Condition Code Register (CCR):** 8-bit register containing six processor status and control flags: Half Carry (H), Interrupt Mask (I), Negative (N), Zero (Z), Overflow (V), and Carry (C).
 
+<img width="1200" height="1310" alt="Microprocessing Unit Programming Model Diagram" src="https://github.com/user-attachments/assets/87ed2188-6dce-4918-8de6-4d35a766621e" />
+
 ### Instruction Set and Addressing Modes
 
 The MC6800 provides **72 unique instructions**, supporting arithmetic, logical, data transfer, bit manipulation, stack operations, and program control.
