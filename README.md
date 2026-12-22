@@ -1,3 +1,50 @@
+## The Motorola MC6800 Microprocessor
+
+The **Motorola MC6800**, introduced in 1974, is an 8-bit microprocessor developed by Motorola Semiconductor Products. It was designed as the central processing unit of the M6800 Microcomputer System, a family of components intended to provide a complete and flexible solution for microcomputer applications.
+
+### Architecture
+
+The MC6800 is an 8-bit parallel microprocessor featuring an 8-bit bidirectional data bus and a 16-bit address bus, allowing it to address up to 65,536 bytes (64 KB) of memory.
+
+Its programming model consists of six registers:
+
+- **Accumulator A (A):** 8-bit register used for arithmetic and logical operations.
+- **Accumulator B (B):** 8-bit register providing a second independent arithmetic and logical operand register.
+- **Index Register (X):** 16-bit register used primarily for indexed addressing and memory access.
+- **Stack Pointer (SP):** 16-bit register that manages the processor's stack in memory.
+- **Program Counter (PC):** 16-bit register containing the address of the next instruction to be executed.
+- **Condition Code Register (CCR):** 8-bit register containing six processor status and control flags: Half Carry (H), Interrupt Mask (I), Negative (N), Zero (Z), Overflow (V), and Carry (C).
+
+### Instruction Set and Addressing Modes
+
+The MC6800 provides **72 unique instructions**, supporting arithmetic, logical, data transfer, bit manipulation, stack operations, and program control.
+
+Its instruction set uses seven addressing modes:
+
+- Immediate
+- Direct
+- Indexed
+- Extended
+- Relative
+- Inherent (Implied)
+- Accumulator
+
+Instructions have variable lengths of one, two, or three bytes, depending on the operation and addressing mode.
+
+### System Architecture
+
+The M6800 family was designed around a common bus architecture. Memory devices and peripheral interfaces share the processor's address and data buses, allowing external devices to be accessed through memory addresses.
+
+This approach eliminates the need for a separate I/O instruction set and provides a consistent mechanism for communication between the processor, memory, and peripheral devices.
+
+The original M6800 family included supporting components such as the MC6810 RAM, MCM6830 ROM, MC6820 Peripheral Interface Adapter (PIA), and MC6850 Asynchronous Communications Interface Adapter (ACIA).
+
+### Technical Significance
+
+The MC6800 represents an important milestone in the development of 8-bit microprocessor architectures. Its relatively straightforward programming model, orthogonal addressing capabilities, and bus-oriented system architecture made it suitable for a wide range of computing, control, and embedded applications.
+
+Its architecture also established the foundation for subsequent members of Motorola's 8-bit microprocessor family.
+
 # MC6800 Instruction Set Reference
 
 An independent technical reference for the Motorola MC6800 and MC6802 microprocessors.
